@@ -15,9 +15,10 @@ The current application includes:
 - Expense Manager with transaction and monthly-budget CRUD, filters, dashboard totals, and reports
 - Task Manager with task CRUD, completion tracking, filters, sorting, and dashboard statistics
 - Notes Manager with searchable notes, categories, tags, pinning, favorites, archiving, and automatic saving
-- Two roadmap previews: Shopping and Learning Managers
+- Shopping Manager with shopping lists and items, purchase progress, list filters, and cost summaries
+- One roadmap preview: Learning Manager
 
-Expense, task, and note data is stored in MongoDB and scoped to the authenticated user. All module APIs require authentication.
+Expense, task, note, and shopping data is stored in MongoDB and scoped to the authenticated user. All module APIs require authentication.
 
 ## Project structure
 
@@ -29,6 +30,7 @@ One_Hub/
 │   ├── controllers/
 │   │   ├── expenseController.js
 │   │   ├── noteController.js
+│   │   ├── shoppingController.js
 │   │   ├── taskController.js
 │   │   └── healthController.js
 │   ├── middleware/
@@ -36,6 +38,8 @@ One_Hub/
 │   ├── models/
 │   │   ├── Budget.js
 │   │   ├── Note.js
+│   │   ├── ShoppingItem.js
+│   │   ├── ShoppingList.js
 │   │   ├── Task.js
 │   │   ├── Transaction.js
 │   │   └── User.js
@@ -43,11 +47,13 @@ One_Hub/
 │   │   ├── authRoutes.js
 │   │   ├── expenseRoutes.js
 │   │   ├── noteRoutes.js
+│   │   ├── shoppingRoutes.js
 │   │   ├── taskRoutes.js
 │   │   └── healthRoutes.js
 │   ├── services/
 │   │   ├── expenseService.js
 │   │   ├── noteService.js
+│   │   ├── shoppingService.js
 │   │   └── taskService.js
 │   ├── .env.example
 │   ├── package.json
@@ -59,10 +65,13 @@ One_Hub/
 │   │   ├── components/
 │   │   │   ├── expenses/
 │   │   │   ├── notes/
+│   │   │   ├── shopping/
 │   │   │   └── tasks/
 │   │   ├── pages/
 │   │   │   ├── ExpenseManagerPage.jsx
 │   │   │   ├── NotesManagerPage.jsx
+│   │   │   ├── ShoppingManagerPage.jsx
+│   │   │   ├── ShoppingListPage.jsx
 │   │   │   ├── TaskManagerPage.jsx
 │   │   │   └── LandingPage.jsx
 │   │   ├── App.jsx
@@ -193,6 +202,21 @@ All note routes are mounted at `/api/notes` and require the authenticated HTTP-o
 | `GET` | `/metadata` | Return the authenticated user's distinct categories and tags |
 
 Notes can be searched by title and content. `sortBy` accepts `createdAt` or `updatedAt`; `sortOrder` accepts `asc` or `desc`. Results place pinned notes first. The Notes Manager frontend is available at `/notes` after login. Edits are automatically saved after a short pause; unsaved drafts are kept in the current browser tab for recovery.
+
+## Shopping Manager APIs
+
+All Shopping routes are mounted at `/api/shopping` and require the authenticated HTTP-only cookie.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/dashboard` | User-specific list, item, purchase, and cost statistics |
+| `POST`, `GET` | `/lists` | Create or list owned shopping lists; listing supports name search and status filtering |
+| `GET`, `PUT`, `DELETE` | `/lists/:id` | Read a list with its items, update it, or delete it with its items |
+| `POST` | `/lists/:listId/items` | Add an item to an owned list |
+| `PUT`, `DELETE` | `/items/:id` | Update or delete an owned item |
+| `PATCH` | `/items/:id/purchase` | Mark an item purchased or pending using `{ "purchased": true }` |
+
+The Shopping Manager pages are available at `/shopping` and `/shopping/lists/:id` after login. Costs are calculated from each item's quantity and unit price; progress is purchased items divided by total items, with empty lists reported as 0%.
 
 ## Health check
 

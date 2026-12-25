@@ -14,6 +14,8 @@ import { useAuth } from "../context/AuthContext";
 import getApiErrorMessage from "../lib/apiError";
 import tools from "../data/tools.js";
 
+const availableToolIds = ["expenses", "tasks", "notes", "shopping"];
+
 function Brand() {
   return (
     <Link className="brand" to="/" aria-label="OneHub dashboard">
@@ -154,7 +156,7 @@ function LandingPage() {
                 <h2 id="apps-title">Your applications</h2>
                 <p>Five purpose-built tools, with one home to start from.</p>
               </div>
-              <span className="app-count"><Grid2X2 size={15} /> 3 available · 2 planned</span>
+              <span className="app-count"><Grid2X2 size={15} /> 4 available · 1 planned</span>
             </div>
 
             <div className="apps-grid">
@@ -162,17 +164,22 @@ function LandingPage() {
                 <article className="app-card" key={id}>
                   <div className="app-card-top">
                     <span className={`app-icon icon-${tone}`}><Icon size={22} strokeWidth={1.9} /></span>
-                    <span className={`status-label${["expenses", "tasks", "notes"].includes(id) ? " status-available" : ""}`}>
-                      <span /> {["expenses", "tasks", "notes"].includes(id) ? "Available" : "Planned"}
+                    <span className={`status-label${availableToolIds.includes(id) ? " status-available" : ""}`}>
+                      <span /> {availableToolIds.includes(id) ? "Available" : "Planned"}
                     </span>
                   </div>
                   <h3>{name}</h3>
                   <p>{description}</p>
                   <Link
                     className="card-link"
-                    to={id === "expenses" ? "/expenses" : id === "tasks" ? "/tasks" : id === "notes" ? "/notes" : `/tools/${id}`}
+                    to={
+                      id === "expenses" ? "/expenses" :
+                        id === "tasks" ? "/tasks" :
+                          id === "notes" ? "/notes" :
+                            id === "shopping" ? "/shopping" : `/tools/${id}`
+                    }
                   >
-                    {["expenses", "tasks", "notes"].includes(id) ? "Open manager" : "Learn more"} <ArrowUpRight size={16} />
+                    {availableToolIds.includes(id) ? "Open manager" : "Learn more"} <ArrowUpRight size={16} />
                   </Link>
                 </article>
               ))}
@@ -184,8 +191,8 @@ function LandingPage() {
             <div>
               <h2>One workspace, built around you</h2>
               <p>
-                Expense, Task, and Notes Managers are ready to use. The other two tools are
-                roadmap previews and are still being developed for the OneHub platform.
+                Expense, Task, Notes, and Shopping Managers are ready to use. Learning Manager is
+                still being developed for the OneHub platform.
               </p>
             </div>
             <span className="about-decoration" aria-hidden="true">ONE HUB, MANY POSSIBILITIES</span>

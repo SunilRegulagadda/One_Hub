@@ -9,6 +9,8 @@ import ToolPreviewPage from "./pages/ToolPreviewPage.jsx";
 const ExpenseManagerPage = lazy(() => import("./pages/ExpenseManagerPage.jsx"));
 const TaskManagerPage = lazy(() => import("./pages/TaskManagerPage.jsx"));
 const NotesManagerPage = lazy(() => import("./pages/NotesManagerPage.jsx"));
+const ShoppingManagerPage = lazy(() => import("./pages/ShoppingManagerPage.jsx"));
+const ShoppingListPage = lazy(() => import("./pages/ShoppingListPage.jsx"));
 
 export default function App() {
   return (
@@ -40,6 +42,22 @@ export default function App() {
           element={(
             <Suspense fallback={<div className="notes-route-loading" role="status">Loading Notes Manager…</div>}>
               <NotesManagerPage />
+            </Suspense>
+          )}
+        />
+        <Route
+          path="/shopping"
+          element={(
+            <Suspense fallback={<div className="shopping-route-loading" role="status">Loading Shopping Manager…</div>}>
+              <ShoppingManagerPage />
+            </Suspense>
+          )}
+        />
+        <Route
+          path="/shopping/lists/:id"
+          element={(
+            <Suspense fallback={<div className="shopping-route-loading" role="status">Loading shopping list…</div>}>
+              <ShoppingListPage />
             </Suspense>
           )}
         />

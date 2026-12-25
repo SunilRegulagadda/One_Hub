@@ -13,6 +13,7 @@ const authRoutes = require("./routes/authRoutes");
 const expenseRoutes = require("./routes/expenseRoutes");
 const healthRoutes = require("./routes/healthRoutes");
 const noteRoutes = require("./routes/noteRoutes");
+const shoppingRoutes = require("./routes/shoppingRoutes");
 const taskRoutes = require("./routes/taskRoutes");
 
 validateAuthConfig();
@@ -29,6 +30,7 @@ app.use(cookieParser());
 app.use("/api/auth", authRoutes);
 app.use("/api/expenses", expenseRoutes);
 app.use("/api/notes", noteRoutes);
+app.use("/api/shopping", shoppingRoutes);
 app.use("/api/tasks", taskRoutes);
 app.use("/api/health", healthRoutes);
 app.use(notFound);
