@@ -6,6 +6,7 @@ import LandingPage from "./pages/LandingPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import ToolPreviewPage from "./pages/ToolPreviewPage.jsx";
+import AccountPage from "./pages/AccountPage.jsx";
 
 const ExpenseManagerPage = lazy(() => import("./pages/ExpenseManagerPage.jsx"));
 const TaskManagerPage = lazy(() => import("./pages/TaskManagerPage.jsx"));
@@ -26,6 +27,7 @@ export default function App() {
       <Route element={<RequireAuth />}>
         <Route element={<AuthenticatedLayout />}>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/account" element={<AccountPage />} />
           <Route
             path="/expenses"
             element={(

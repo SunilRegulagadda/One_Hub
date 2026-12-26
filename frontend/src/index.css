@@ -1060,11 +1060,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .app-logout-link:hover { color: #ffc4ca; background: rgb(226 95 111 / 10%); }
 .app-logout-link:hover > svg { color: #ff9eaa; }
 .app-sidebar-link:disabled { cursor: wait; opacity: .65; }
-.app-account-popover { position: absolute; z-index: 3; right: auto; bottom: 100%; left: calc(100% + 10px); display: flex; align-items: center; gap: 11px; width: 248px; margin-bottom: 10px; padding: 14px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 13px; background: #20213a; box-shadow: 0 14px 34px rgb(13 14 31 / 30%); }
-.app-account-avatar, .app-topbar-avatar { display: grid; place-items: center; flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; color: #fff; background: linear-gradient(145deg, #7868ed, #43b8c8); font-size: 10px; font-weight: 750; }
-.app-account-popover > div { display: flex; flex-direction: column; min-width: 0; gap: 4px; }
-.app-account-popover strong { overflow: hidden; color: #fff; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
-.app-account-popover small { overflow: hidden; color: #aeb0c5; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.app-topbar-avatar { display: grid; place-items: center; flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; color: #fff; background: linear-gradient(145deg, #7868ed, #43b8c8); font-size: 10px; font-weight: 750; }
 .app-logout-error { width: 215px; margin: 0 0 6px; padding: 8px; border: 1px solid rgb(248 146 158 / 30%); border-radius: 8px; color: #ffc4ca; background: rgb(226 95 111 / 10%); font-size: 9px; line-height: 1.5; }
 .app-sidebar:not(:hover):not(:focus-within):not(.is-mobile-open) .app-logout-error { display: none; }
 .app-main { min-width: 0; min-height: 100vh; margin-left: 76px; }
@@ -1077,6 +1073,30 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .app-mobile-menu { display: none; place-items: center; width: 38px; height: 38px; border: 1px solid var(--ui-border); border-radius: 10px; color: #50536a; background: #fff; cursor: pointer; }
 .app-sidebar-backdrop { display: none; }
 .app-route-content { min-width: 0; min-height: calc(100vh - 70px); background: var(--ui-canvas); }
+
+.account-page { width: min(100% - 56px, 960px); margin: 0 auto; padding: 38px 0 54px; }
+.account-page-heading { margin-bottom: 24px; }
+.account-page-kicker { color: #7163d9; font-size: 10px; font-weight: 760; letter-spacing: 1.25px; }
+.account-page-heading h1 { margin: 8px 0 6px; color: #292c45; font-size: clamp(25px, 3vw, 34px); font-weight: 740; letter-spacing: -.8px; }
+.account-page-heading p, .account-signout-card p { margin: 0; color: #777a91; font-size: 13px; line-height: 1.6; }
+.account-profile-card, .account-signout-card { border: 1px solid var(--ui-border); border-radius: 16px; background: #fff; box-shadow: 0 8px 28px rgb(31 34 68 / 4%); }
+.account-profile-card { padding: 25px; }
+.account-profile-summary { display: flex; align-items: center; gap: 16px; padding-bottom: 23px; border-bottom: 1px solid #eeeef4; }
+.account-profile-avatar { display: grid; place-items: center; flex: 0 0 auto; width: 62px; height: 62px; border: 1px solid #d9d5ff; border-radius: 19px; color: #6654d5; background: linear-gradient(145deg, #f0eeff, #e7f8fa); }
+.account-profile-summary h2 { margin: 0 0 5px; color: #30334b; font-size: 18px; font-weight: 720; overflow-wrap: anywhere; }
+.account-profile-summary p { margin: 0; color: #777a91; font-size: 13px; overflow-wrap: anywhere; }
+.account-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; padding-top: 21px; }
+.account-detail-item { display: flex; align-items: flex-start; gap: 11px; min-width: 0; padding: 15px; border: 1px solid #eeeef4; border-radius: 12px; background: #fcfcfe; }
+.account-detail-icon { display: grid; place-items: center; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 10px; color: #6654d5; background: #f0eeff; }
+.account-detail-item > div { display: flex; flex-direction: column; min-width: 0; gap: 5px; }
+.account-detail-label { color: #85889e; font-size: 11px; }
+.account-detail-item strong { color: #41445b; font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+.account-signout-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 17px; padding: 20px 22px; }
+.account-signout-card h2 { margin: 0 0 5px; color: #36394f; font-size: 14px; font-weight: 700; }
+.account-signout-button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; gap: 8px; min-height: 40px; padding: 0 15px; border: 1px solid #f2dadd; border-radius: 10px; color: #b54452; background: #fff8f8; cursor: pointer; font: inherit; font-size: 12px; font-weight: 680; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+.account-signout-button:hover:not(:disabled) { transform: translateY(-1px); border-color: #eab9bf; background: #fff0f1; }
+.account-signout-button:disabled { cursor: wait; opacity: .65; }
+.account-logout-error { margin-top: 8px !important; color: #b54452 !important; }
 
 @media (min-width: 701px) {
   .app-sidebar.is-navigation-collapsed { width: 76px; }
@@ -1329,7 +1349,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .app-sidebar { z-index: 42; width: 270px; max-width: calc(100vw - 54px); transform: translateX(-100%); transition: transform .2s ease; }
   .app-sidebar:focus-within, .app-sidebar.is-mobile-open { width: 270px; max-width: calc(100vw - 54px); transform: translateX(0); }
   .app-sidebar:hover:not(.is-mobile-open):not(:focus-within) { width: 270px; max-width: calc(100vw - 54px); transform: translateX(-100%); }
-  .app-account-popover { right: 8px; left: 8px; width: auto; }
   .app-sidebar-brand { margin-bottom: 22px; }
   .app-brand-name, .app-sidebar-label, .app-sidebar-link > span { width: auto; opacity: 1; }
   .app-sidebar-link > span { flex: 1; }
@@ -1341,6 +1360,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .app-topbar-user-name { display: none; }
   .app-topbar-user { margin-left: auto; }
   .app-route-content { min-height: calc(100vh - 64px); }
+  .account-page { width: calc(100% - 30px); padding-top: 25px; }
+  .account-profile-card { padding: 20px; }
+  .account-details { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .account-signout-card { align-items: flex-start; flex-direction: column; padding: 18px; }
   .home-dashboard { width: calc(100% - 30px); padding-top: 16px; }
   .home-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 27px 23px; }
   .home-hero-copy { max-width: none; }

@@ -25,6 +25,7 @@ const pages = [
 ];
 
 function pageTitle(pathname) {
+  if (pathname.startsWith("/account")) return "My Account";
   if (pathname.startsWith("/expenses")) return "Expense Manager";
   if (pathname.startsWith("/tasks")) return "Task Manager";
   if (pathname.startsWith("/notes")) return "Notes Manager";
@@ -47,7 +48,6 @@ function AuthenticatedLayout() {
   const pointerActivationRef = useRef(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [navigationCollapsed, setNavigationCollapsed] = useState(false);
-  const [accountOpen, setAccountOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
 
@@ -86,7 +86,6 @@ function AuthenticatedLayout() {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
       return;
     }
-    setAccountOpen(false);
     if (!beforeNavigateRef.current || destination === location.pathname) {
       completeNavigation();
       return;
@@ -167,27 +166,17 @@ function AuthenticatedLayout() {
         </nav>
 
         <div className="app-sidebar-bottom">
-          {accountOpen && (
-            <section className="app-account-popover" aria-label="Account details">
-              <span className="app-account-avatar">{getUserInitials(user.name)}</span>
-              <div>
-                <strong>{user.name}</strong>
-                <small>{user.email}</small>
-              </div>
-            </section>
-          )}
           {logoutError && <p className="app-logout-error" role="alert">{logoutError}</p>}
-          <button
-            className={`app-sidebar-link app-account-link${accountOpen ? " is-active" : ""}`}
-            type="button"
+          <NavLink
+            to="/account"
+            className={({ isActive }) => `app-sidebar-link app-account-link${isActive ? " is-active" : ""}`}
             title="Account"
             aria-label="Account"
-            aria-expanded={accountOpen}
-            onClick={() => setAccountOpen((open) => !open)}
+            onClick={(event) => handleNavigation(event, "/account")}
           >
             <UserRound size={19} strokeWidth={1.9} />
             <span>Account</span>
-          </button>
+          </NavLink>
           <button
             className="app-sidebar-link app-logout-link"
             type="button"
