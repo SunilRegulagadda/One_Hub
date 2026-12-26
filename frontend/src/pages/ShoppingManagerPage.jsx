@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, Plus, RefreshCw, Search, ShoppingBasket } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Plus, RefreshCw, Search, ShoppingBasket } from "lucide-react";
 import ShoppingListCard from "../components/shopping/ShoppingListCard";
 import ShoppingListForm from "../components/shopping/ShoppingListForm";
 import ShoppingSummary from "../components/shopping/ShoppingSummary";
@@ -102,11 +101,6 @@ function ShoppingManagerPage() {
 
   return (
     <div className="shopping-app">
-      <header className="shopping-topbar">
-        <Link className="shopping-back-link" to="/"><ArrowLeft size={16} /> Back to workspace</Link>
-        <span className="shopping-topbar-brand"><span className="shopping-brand-mark"><ShoppingBasket size={15} /></span> OneHub</span>
-      </header>
-
       <main className="shopping-main">
         <section className="shopping-page-heading">
           <div>
@@ -197,10 +191,6 @@ function ShoppingManagerPage() {
           )}
         </section>
 
-        <footer className="shopping-footer">
-          <Link to="/"><ArrowLeft size={13} /> OneHub workspace</Link>
-          <span>Shopping plans, all in one place.</span>
-        </footer>
       </main>
 
       {listEditor && (

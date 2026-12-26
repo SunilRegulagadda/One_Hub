@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, RefreshCw } from "lucide-react";
-import { Link } from "react-router-dom";
+import { RefreshCw } from "lucide-react";
 import BudgetManager from "../components/expenses/BudgetManager";
 import BudgetOverview from "../components/expenses/BudgetOverview";
 import ExpenseReports from "../components/expenses/ExpenseReports";
@@ -228,13 +227,6 @@ function ExpenseManagerPage() {
 
   return (
     <div className="expense-app">
-      <header className="expense-topbar">
-        <Link className="expense-back-link" to="/">
-          <ArrowLeft size={16} /> Back to workspace
-        </Link>
-        <span className="expense-topbar-brand"><span className="expense-brand-mark">O</span> OneHub</span>
-      </header>
-
       <main className="expense-main">
         <section className="expense-page-heading">
           <div>

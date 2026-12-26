@@ -137,11 +137,6 @@ function ShoppingListPage() {
   const progress = summary?.progress || 0;
   return (
     <div className="shopping-app">
-      <header className="shopping-topbar">
-        <Link className="shopping-back-link" to="/shopping"><ArrowLeft size={16} /> All shopping lists</Link>
-        <span className="shopping-topbar-brand"><span className="shopping-brand-mark"><ShoppingBasket size={15} /></span> OneHub</span>
-      </header>
-
       <main className="shopping-main shopping-detail-main">
         {loading && !list ? (
           <div className="shopping-panel shopping-loading-panel"><span className="shopping-spinner" /> Loading your list…</div>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowUpDown, Plus, Search } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { ArrowUpDown, Plus, Search } from "lucide-react";
+import { useOutletContext } from "react-router-dom";
 import NoteEditor from "../components/notes/NoteEditor";
 import NotesList from "../components/notes/NotesList";
 import NotesSidebar from "../components/notes/NotesSidebar";
@@ -108,7 +108,7 @@ function toEditorDraft(stored, noteId) {
 
 function NotesManagerPage() {
   const { user } = useAuth();
-  const navigate = useNavigate();
+  const { registerBeforeNavigate } = useOutletContext();
   const storageKey = `onehub.notes.draft.${user.id}`;
 
   const [notes, setNotes] = useState([]);
@@ -516,8 +516,7 @@ function NotesManagerPage() {
     }
   }
 
-  async function leaveWorkspace(event) {
-    event.preventDefault();
+  async function leaveWorkspace() {
     if (dirtyRef.current) {
       const saved = await flushCurrentDraft();
       if (!saved) {
@@ -529,8 +528,13 @@ function NotesManagerPage() {
         }
       }
     }
-    navigate("/");
+    return true;
   }
+
+  useEffect(
+    () => registerBeforeNavigate(leaveWorkspace),
+    [registerBeforeNavigate, storageWarning, draft]
+  );
 
   function changeView(nextView) {
     setView(nextView);
@@ -547,13 +551,6 @@ function NotesManagerPage() {
 
   return (
     <div className="notes-app">
-      <header className="notes-topbar">
-        <Link className="notes-back-link" to="/" onClick={leaveWorkspace}>
-          <ArrowLeft size={16} /> Back to workspace
-        </Link>
-        <span className="notes-topbar-brand"><span className="notes-brand-mark">O</span> OneHub</span>
-      </header>
-
       <main className="notes-workspace">
         <NotesSidebar
           view={view}

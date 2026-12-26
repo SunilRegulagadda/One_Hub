@@ -1,211 +1,67 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BriefcaseBusiness,
-  ChevronDown,
-  CircleHelp,
-  Grid2X2,
-  LayoutDashboard,
-  Layers3
-} from "lucide-react";
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Check, Layers3, Sparkles } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
-import getApiErrorMessage from "../lib/apiError";
 import tools from "../data/tools.js";
 
-const availableToolIds = ["expenses", "tasks", "notes", "shopping"];
-
-function Brand() {
-  return (
-    <Link className="brand" to="/" aria-label="OneHub dashboard">
-      <span className="brand-mark"><Grid2X2 size={19} strokeWidth={2.2} /></span>
-      <span>One<span>Hub</span></span>
-    </Link>
-  );
-}
-
-function getUserInitials(name) {
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase() || "U";
-}
-
 function LandingPage() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
-  const [logoutError, setLogoutError] = useState("");
-
-  async function handleLogout() {
-    if (isLoggingOut) {
-      return;
-    }
-
-    setLogoutError("");
-    setIsLoggingOut(true);
-    try {
-      await logout();
-      navigate("/login", { replace: true });
-    } catch (error) {
-      setLogoutError(getApiErrorMessage(error, "Unable to log out. Please try again."));
-    } finally {
-      setIsLoggingOut(false);
-    }
-  }
+  const { user } = useAuth();
 
   return (
-    <div className="hub-app">
-      <header className="topbar">
-        <Brand />
-        <div className="topbar-actions">
-          <div className="workspace-label">
-            <BriefcaseBusiness size={15} />
-            <span>Personal workspace</span>
-          </div>
-          <div className="profile-menu-wrap">
-            <button
-              className="profile-placeholder profile-trigger"
-              type="button"
-              aria-label="Account menu"
-              aria-expanded={profileMenuOpen}
-              onClick={() => setProfileMenuOpen((isOpen) => !isOpen)}
-            >
-              <span className="profile-avatar">{getUserInitials(user.name)}</span>
-              <span className="profile-copy">
-                <strong>{user.name}</strong>
-                <small>{user.email}</small>
-              </span>
-              <ChevronDown className="profile-chevron" size={16} />
-            </button>
-            {profileMenuOpen && (
-              <div className="profile-menu">
-                <p className="profile-menu-email">{user.email}</p>
-                {logoutError && <p className="logout-error" role="alert">{logoutError}</p>}
-                <button
-                  className="profile-signout"
-                  type="button"
-                  onClick={handleLogout}
-                  disabled={isLoggingOut}
-                >
-                  {isLoggingOut ? "Signing out…" : "Sign out"}
-                </button>
-              </div>
-            )}
+    <main className="home-dashboard">
+      <section className="home-hero" aria-labelledby="home-title">
+        <div className="home-hero-copy">
+          <span className="home-hero-kicker"><Sparkles size={14} /> YOUR PERSONAL PRODUCTIVITY SPACE</span>
+          <h1 id="home-title">Welcome to OneHub<span>.</span></h1>
+          <p className="home-hero-greeting">Good to see you, {user.name.split(/\s+/)[0]}.</p>
+          <p className="home-hero-description">
+            A calmer way to stay on top of everyday life. OneHub brings your finances, tasks,
+            notes, shopping and learning together in one secure workspace.
+          </p>
+          <div className="home-hero-trust">
+            <span><Layers3 size={15} /> Five focused managers</span>
+            <span>One space, all yours</span>
           </div>
         </div>
-      </header>
+        <div className="home-hero-visual" aria-hidden="true">
+          <div className="home-orbit home-orbit-outer" />
+          <div className="home-orbit home-orbit-inner" />
+          <div className="home-visual-core"><span className="app-brand-mark"><Layers3 size={27} /></span></div>
+          <div className="home-float-card home-float-finance"><span className="home-float-dot dot-violet" /> Plan with clarity</div>
+          <div className="home-float-card home-float-focus"><span className="home-float-dot dot-cyan" /> Make steady progress</div>
+          <span className="home-visual-spark spark-top">✦</span>
+          <span className="home-visual-spark spark-bottom">✳</span>
+        </div>
+      </section>
 
-      <div className="hub-layout">
-        <aside className="sidebar">
-          <div className="sidebar-section-label">WORKSPACE</div>
-          <nav className="sidebar-nav" aria-label="Workspace navigation">
-            <a className="sidebar-link is-active" href="#overview">
-              <LayoutDashboard size={18} />
-              <span>Overview</span>
-            </a>
-            <a className="sidebar-link" href="#apps">
-              <Grid2X2 size={18} />
-              <span>Applications</span>
-            </a>
-            <a className="sidebar-link" href="#about">
-              <CircleHelp size={18} />
-              <span>About OneHub</span>
-            </a>
-          </nav>
-
-          <div className="sidebar-note">
-            <span className="sidebar-note-icon"><Layers3 size={17} /></span>
-            <strong>Everything, in its place.</strong>
-            <p>Your productivity tools are coming together in one workspace.</p>
+      <section className="home-tools-section" aria-labelledby="tools-title">
+        <header className="home-section-heading">
+          <div>
+            <span className="home-section-kicker">YOUR TOOLKIT</span>
+            <h2 id="tools-title">Everything has its place</h2>
+            <p>Choose a manager from the left sidebar whenever you’re ready to jump in.</p>
           </div>
-          <div className="sidebar-footer">ONEHUB WORKSPACE <span>•</span> PHASE 1</div>
-        </aside>
+          <span className="home-tool-count">05 <span>MANAGERS</span></span>
+        </header>
 
-        <main className="dashboard-main">
-          <section className="welcome-panel" id="overview" aria-labelledby="welcome-title">
-            <div className="welcome-content">
-              <div className="eyebrow"><span className="eyebrow-mark" /> YOUR PERSONAL WORKSPACE</div>
-              <h1 id="welcome-title">Welcome to OneHub</h1>
-              <p>
-                A clearer place for the things you do every day. Explore your productivity tools
-                and find what you need, all from one dashboard.
-              </p>
-              <a className="primary-button" href="#apps">
-                Explore your apps <ArrowRight size={17} />
-              </a>
-            </div>
-            <div className="welcome-art" aria-hidden="true">
-              <div className="welcome-art-ring ring-one" />
-              <div className="welcome-art-ring ring-two" />
-              <div className="welcome-art-tile"><Grid2X2 size={34} strokeWidth={1.7} /></div>
-              <span className="art-spark spark-one">✦</span>
-              <span className="art-spark spark-two">✳</span>
-            </div>
-          </section>
-
-          <section className="apps-section" id="apps" aria-labelledby="apps-title">
-            <div className="section-heading">
-              <div>
-                <div className="eyebrow">YOUR TOOLKIT</div>
-                <h2 id="apps-title">Your applications</h2>
-                <p>Five purpose-built tools, with one home to start from.</p>
+        <div className="home-tool-grid">
+          {tools.map(({ id, name, description, icon: Icon }) => (
+            <article className={`home-tool-card tool-${id}`} key={id}>
+              <div className="home-tool-card-top">
+                <span className="home-tool-icon"><Icon size={20} strokeWidth={1.8} /></span>
+                <span className="home-tool-ready"><Check size={12} /> READY</span>
               </div>
-              <span className="app-count"><Grid2X2 size={15} /> 4 available · 1 planned</span>
-            </div>
+              <h3>{name}</h3>
+              <p>{description}</p>
+              <span className="home-tool-hint">Open from the sidebar</span>
+            </article>
+          ))}
+        </div>
+      </section>
 
-            <div className="apps-grid">
-              {tools.map(({ id, name, description, icon: Icon, tone }) => (
-                <article className="app-card" key={id}>
-                  <div className="app-card-top">
-                    <span className={`app-icon icon-${tone}`}><Icon size={22} strokeWidth={1.9} /></span>
-                    <span className={`status-label${availableToolIds.includes(id) ? " status-available" : ""}`}>
-                      <span /> {availableToolIds.includes(id) ? "Available" : "Planned"}
-                    </span>
-                  </div>
-                  <h3>{name}</h3>
-                  <p>{description}</p>
-                  <Link
-                    className="card-link"
-                    to={
-                      id === "expenses" ? "/expenses" :
-                        id === "tasks" ? "/tasks" :
-                          id === "notes" ? "/notes" :
-                            id === "shopping" ? "/shopping" : `/tools/${id}`
-                    }
-                  >
-                    {availableToolIds.includes(id) ? "Open manager" : "Learn more"} <ArrowUpRight size={16} />
-                  </Link>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="about-panel" id="about">
-            <span className="about-icon"><Layers3 size={18} /></span>
-            <div>
-              <h2>One workspace, built around you</h2>
-              <p>
-                Expense, Task, Notes, and Shopping Managers are ready to use. Learning Manager is
-                still being developed for the OneHub platform.
-              </p>
-            </div>
-            <span className="about-decoration" aria-hidden="true">ONE HUB, MANY POSSIBILITIES</span>
-          </section>
-
-          <footer className="dashboard-footer">
-            <Brand />
-            <span>All your tools in one place.</span>
-            <span>OneHub · Initial setup</span>
-          </footer>
-        </main>
-      </div>
-    </div>
+      <footer className="home-dashboard-footer">
+        <span>ONEHUB</span>
+        <p>Less switching. More space for what matters.</p>
+      </footer>
+    </main>
   );
 }
 

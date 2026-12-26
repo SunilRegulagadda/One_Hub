@@ -13,7 +13,7 @@ import {
 } from "recharts";
 import formatAmount from "../../lib/formatAmount";
 
-const categoryColors = ["#4c8059", "#8298c6", "#d39a67", "#70a9a4", "#b781a2", "#b5a24f", "#84938a"];
+const categoryColors = ["#705cf2", "#39b8c8", "#8a79ec", "#4b8fa9", "#a38fe8", "#56a7a5", "#8386a3"];
 
 function ExpenseReports({ monthlyReport, categoryReport, period, reportYear, onReportYearChange, loading }) {
   const hasMonthlyActivity = monthlyReport?.months.some(
@@ -54,13 +54,13 @@ function ExpenseReports({ monthlyReport, categoryReport, period, reportYear, onR
               <div className="expense-chart">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={monthlyReport.months} margin={{ top: 10, right: 8, left: 0, bottom: 0 }}>
-                    <CartesianGrid stroke="#edf0ec" strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "#829087" }} />
-                    <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "#829087" }} tickFormatter={formatAmount} />
+                    <CartesianGrid stroke="#ececf4" strokeDasharray="3 3" vertical={false} />
+                    <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "#85889e" }} />
+                    <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "#85889e" }} tickFormatter={formatAmount} />
                     <Tooltip formatter={(value) => formatAmount(value)} />
                     <Legend />
-                    <Bar dataKey="totalIncome" name="Income" fill="#5c9467" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="totalExpenses" name="Expenses" fill="#d28a75" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="totalIncome" name="Income" fill="#39b8c8" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="totalExpenses" name="Expenses" fill="#8170ea" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

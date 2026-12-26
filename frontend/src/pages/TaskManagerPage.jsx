@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, Plus, RefreshCw, Search } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Plus, RefreshCw, Search } from "lucide-react";
 import TaskDetails from "../components/tasks/TaskDetails";
 import TaskForm from "../components/tasks/TaskForm";
 import TaskList from "../components/tasks/TaskList";
@@ -189,13 +188,6 @@ function TaskManagerPage() {
 
   return (
     <div className="task-app">
-      <header className="task-topbar">
-        <Link className="task-back-link" to="/">
-          <ArrowLeft size={16} /> Back to workspace
-        </Link>
-        <span className="task-topbar-brand"><span className="task-brand-mark">O</span> OneHub</span>
-      </header>
-
       <main className="task-main">
         <section className="task-page-heading">
           <div>

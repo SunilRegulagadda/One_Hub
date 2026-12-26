@@ -16,9 +16,9 @@ The current application includes:
 - Task Manager with task CRUD, completion tracking, filters, sorting, and dashboard statistics
 - Notes Manager with searchable notes, categories, tags, pinning, favorites, archiving, and automatic saving
 - Shopping Manager with shopping lists and items, purchase progress, list filters, and cost summaries
-- One roadmap preview: Learning Manager
+- Learning Manager with course and topic management, completion tracking, and learning statistics
 
-Expense, task, note, and shopping data is stored in MongoDB and scoped to the authenticated user. All module APIs require authentication.
+Expense, task, note, shopping, and learning data is stored in MongoDB and scoped to the authenticated user. All module APIs require authentication.
 
 ## Project structure
 
@@ -29,6 +29,7 @@ One_Hub/
 │   │   └── db.js
 │   ├── controllers/
 │   │   ├── expenseController.js
+│   │   ├── learningController.js
 │   │   ├── noteController.js
 │   │   ├── shoppingController.js
 │   │   ├── taskController.js
@@ -37,21 +38,25 @@ One_Hub/
 │   │   └── notFound.js
 │   ├── models/
 │   │   ├── Budget.js
+│   │   ├── Course.js
 │   │   ├── Note.js
 │   │   ├── ShoppingItem.js
 │   │   ├── ShoppingList.js
 │   │   ├── Task.js
+│   │   ├── Topic.js
 │   │   ├── Transaction.js
 │   │   └── User.js
 │   ├── routes/
 │   │   ├── authRoutes.js
 │   │   ├── expenseRoutes.js
+│   │   ├── learningRoutes.js
 │   │   ├── noteRoutes.js
 │   │   ├── shoppingRoutes.js
 │   │   ├── taskRoutes.js
 │   │   └── healthRoutes.js
 │   ├── services/
 │   │   ├── expenseService.js
+│   │   ├── learningService.js
 │   │   ├── noteService.js
 │   │   ├── shoppingService.js
 │   │   └── taskService.js
@@ -64,11 +69,15 @@ One_Hub/
 │   │   │   └── api.js
 │   │   ├── components/
 │   │   │   ├── expenses/
+│   │   │   ├── learning/
 │   │   │   ├── notes/
 │   │   │   ├── shopping/
 │   │   │   └── tasks/
 │   │   ├── pages/
 │   │   │   ├── ExpenseManagerPage.jsx
+│   │   │   ├── LearningCoursePage.jsx
+│   │   │   ├── LearningCoursesPage.jsx
+│   │   │   ├── LearningDashboardPage.jsx
 │   │   │   ├── NotesManagerPage.jsx
 │   │   │   ├── ShoppingManagerPage.jsx
 │   │   │   ├── ShoppingListPage.jsx
@@ -217,6 +226,21 @@ All Shopping routes are mounted at `/api/shopping` and require the authenticated
 | `PATCH` | `/items/:id/purchase` | Mark an item purchased or pending using `{ "purchased": true }` |
 
 The Shopping Manager pages are available at `/shopping` and `/shopping/lists/:id` after login. Costs are calculated from each item's quantity and unit price; progress is purchased items divided by total items, with empty lists reported as 0%.
+
+## Learning Manager APIs
+
+All learning routes are mounted at `/api/learning` and require the authenticated HTTP-only cookie. Course and topic ownership is derived from the authenticated user. Course status is automatically derived from its topics: courses with no completed topics are `NotStarted`, partially completed courses are `InProgress`, and courses with all topics completed are `Completed`. A course with no topics has 0% progress.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/dashboard` | Course status counts, topic counts, overall progress, and the five most recently updated courses |
+| `POST`, `GET` | `/courses` | Create or list owned courses; listing supports title search and category/status filters |
+| `GET`, `PUT`, `DELETE` | `/courses/:id` | Read course details and ordered topics, update course information, or delete the course and its topics |
+| `POST` | `/courses/:courseId/topics` | Add a topic to an owned course |
+| `PUT`, `DELETE` | `/topics/:id` | Update or delete an owned topic |
+| `PATCH` | `/topics/:id/status` | Mark a topic `Completed` or `Pending` |
+
+Topic order is a non-negative integer; new topics are appended unless an order is specified. Completing or reopening topics updates course status and its completion timestamp. The Learning Manager pages are available at `/learning`, `/learning/courses`, and `/learning/courses/:id` after login.
 
 ## Health check
 

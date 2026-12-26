@@ -1,6 +1,6 @@
 import {
-  BookOpen,
   CircleDollarSign,
+  GraduationCap,
   ListTodo,
   NotebookPen,
   ShoppingBasket
@@ -38,8 +38,8 @@ const tools = [
   {
     id: "learning",
     name: "Learning Manager",
-    description: "Organize courses and topics as you build your learning routine.",
-    icon: BookOpen,
+    description: "Organize courses, track topic progress, and keep your learning goals on course.",
+    icon: GraduationCap,
     tone: "blue"
   }
 ];
